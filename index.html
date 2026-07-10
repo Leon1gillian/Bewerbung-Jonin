@@ -56,6 +56,48 @@
 
   .wrap{ position:relative; z-index:1; max-width:920px; margin:0 auto; padding:0 24px; }
 
+  /* progress bar */
+  .progress{
+    position:fixed; top:0; left:0; height:2px; width:0%;
+    background:linear-gradient(90deg, var(--leaf-500), var(--ember-600));
+    z-index:60; transition:width .1s linear;
+  }
+
+  /* side navigation */
+  .sidenav{
+    position:fixed; right:26px; top:50%; transform:translateY(-50%);
+    z-index:50; display:flex; flex-direction:column; gap:17px;
+  }
+  .sidenav a{
+    position:relative; width:7px; height:7px; border-radius:50%;
+    background:var(--ink-700); display:block;
+    transition:background .3s ease, transform .3s ease;
+  }
+  .sidenav a.active{ background:var(--leaf-500); transform:scale(1.6); }
+  .sidenav a::before{
+    content:attr(data-label);
+    position:absolute; right:18px; top:50%; transform:translateY(-50%);
+    font-family:var(--mono); font-size:10px; letter-spacing:0.15em; text-transform:uppercase;
+    color:var(--parchment-300); white-space:nowrap;
+    opacity:0; transition:opacity .2s ease; pointer-events:none;
+  }
+  .sidenav a:hover::before{ opacity:1; }
+  @media (max-width:900px){ .sidenav{ display:none; } }
+
+  /* falling leaves */
+  .leaves{ position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:0; }
+  .leaf{
+    position:absolute; top:-24px; width:9px; height:13px;
+    background:var(--leaf-500); border-radius:0 100% 0 100%;
+    opacity:0; animation-name:fall; animation-timing-function:linear; animation-iteration-count:infinite;
+  }
+  @keyframes fall{
+    0%{ transform:translateY(0) translateX(0) rotate(0deg); opacity:0; }
+    8%{ opacity:0.55; }
+    92%{ opacity:0.45; }
+    100%{ transform:translateY(105vh) translateX(var(--drift,40px)) rotate(340deg); opacity:0; }
+  }
+
   /* HERO */
   .hero{
     min-height:92vh;
@@ -69,7 +111,17 @@
     font-family:var(--display); font-size:min(60vw,560px); color:var(--parchment-100);
     opacity:0.035; user-select:none; pointer-events:none; line-height:1;
   }
-  .emblem{ width:74px; height:74px; margin-bottom:28px; opacity:0.92; }
+  .emblem{ width:74px; height:74px; margin-bottom:28px; opacity:0.92; position:relative; z-index:1; }
+  .emblem .ring{ stroke-dasharray:290; stroke-dashoffset:290; animation:draw-ring 1.4s ease forwards; }
+  .emblem .leaf-shape{
+    fill-opacity:0; stroke:var(--leaf-500); stroke-width:1.5;
+    stroke-dasharray:340; stroke-dashoffset:340;
+    animation:draw-leaf 1.6s ease forwards, fill-leaf 0.8s ease forwards;
+    animation-delay:0.2s, 1.6s;
+  }
+  @keyframes draw-ring{ to{ stroke-dashoffset:0; } }
+  @keyframes draw-leaf{ to{ stroke-dashoffset:0; } }
+  @keyframes fill-leaf{ to{ fill-opacity:0.85; } }
   .eyebrow{
     font-family:var(--mono); letter-spacing:0.35em; text-transform:uppercase;
     font-size:11px; color:var(--leaf-300); margin-bottom:18px;
@@ -133,14 +185,29 @@
     font-size:26px; letter-spacing:0.05em;
     box-shadow:0 10px 24px -8px rgba(156,45,58,0.6), 0 0 0 4px var(--ink-950);
     transform:rotate(8deg);
+    transition:box-shadow .35s ease, transform .35s ease;
+    cursor:default;
+  }
+  .seal:hover{
+    box-shadow:0 10px 28px -6px rgba(156,45,58,0.85), 0 0 0 4px var(--ink-950), 0 0 26px 6px rgba(156,45,58,0.5);
+    transform:rotate(8deg) scale(1.07);
   }
   .id-grid{ display:grid; grid-template-columns:1fr 1fr; gap:22px 32px; margin-top:8px; }
   .id-field{ border-bottom:1px dashed var(--ink-700); padding-bottom:12px; }
   .id-field .k{ font-family:var(--mono); font-size:10.5px; letter-spacing:0.2em; text-transform:uppercase; color:var(--mist-400); display:block; margin-bottom:6px; }
   .id-field .v{ font-family:var(--body); font-weight:500; font-size:1.05rem; color:var(--parchment-100); }
-  .id-block{ margin-top:30px; }
-  .id-block .k{ font-family:var(--mono); font-size:10.5px; letter-spacing:0.2em; text-transform:uppercase; color:var(--mist-400); display:block; margin-bottom:10px; }
-  .id-block p{ margin:0; max-width:none; color:var(--parchment-300); }
+
+  .id-tabs{ display:flex; gap:22px; margin-top:32px; border-bottom:1px solid var(--ink-700); }
+  .id-tab{
+    background:none; border:none; padding:0 0 12px 0; cursor:pointer;
+    font-family:var(--mono); font-size:10.5px; letter-spacing:0.2em; text-transform:uppercase;
+    color:var(--mist-400); position:relative;
+  }
+  .id-tab.active{ color:var(--leaf-300); }
+  .id-tab.active::after{ content:''; position:absolute; left:0; right:0; bottom:-1px; height:2px; background:var(--leaf-500); }
+  .id-panel{ display:none; margin-top:18px; }
+  .id-panel.active{ display:block; }
+  .id-panel p{ margin:0; max-width:none; color:var(--parchment-300); }
 
   /* two column */
   .cols{ display:grid; grid-template-columns:1fr 1fr; gap:36px; }
@@ -169,10 +236,50 @@
   .contact-list{ list-style:none; margin:0; padding:0; }
   .contact-list li{ display:flex; justify-content:space-between; gap:16px; padding:14px 0; border-bottom:1px solid var(--ink-800); font-family:var(--mono); font-size:0.92rem; }
   .contact-list li span:first-child{ color:var(--mist-400); letter-spacing:0.1em; text-transform:uppercase; font-size:10.5px; }
-  .contact-list li span:last-child{ color:var(--parchment-100); text-align:right; word-break:break-all; }
+  .contact-list li span:last-child{ color:var(--parchment-100); text-align:right; word-break:break-all; display:flex; align-items:center; gap:10px; justify-content:flex-end; }
   .times{ font-family:var(--mono); font-size:0.9rem; color:var(--parchment-300); }
   .times .row{ display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--ink-800); }
   .times .row span:first-child{ color:var(--mist-400); }
+
+  /* mission timeline */
+  .timeline{ position:relative; margin-top:8px; padding-left:34px; }
+  .timeline::before{ content:''; position:absolute; left:5px; top:6px; bottom:6px; width:1px; background:linear-gradient(var(--leaf-500), var(--ink-800) 85%); }
+  .tl-item{ position:relative; padding-bottom:38px; }
+  .tl-item:last-child{ padding-bottom:0; }
+  .tl-item::before{
+    content:''; position:absolute; left:-34px; top:4px; width:10px; height:10px;
+    border-radius:50%; background:var(--ink-950); border:2px solid var(--leaf-500);
+  }
+  .tl-stage{ font-family:var(--mono); font-size:10.5px; letter-spacing:0.2em; text-transform:uppercase; color:var(--leaf-300); margin-bottom:8px; display:block; }
+  .tl-item p{ margin:0; }
+
+  /* pull quote */
+  .pullquote{ margin:34px 0; padding:6px 0 6px 26px; border-left:2px solid var(--ember-600); }
+  .pullquote p{ font-family:var(--display); font-size:1.35rem; font-weight:500; color:var(--parchment-100); max-width:44ch; margin:0; }
+
+  /* status badge */
+  .status-badge{
+    display:inline-flex; align-items:center; gap:10px;
+    font-family:var(--mono); font-size:10.5px; letter-spacing:0.15em; text-transform:uppercase;
+    color:var(--parchment-300);
+    padding:9px 16px; border:1px solid var(--ink-700); border-radius:20px; margin-bottom:30px;
+  }
+  .status-dot{ width:8px; height:8px; border-radius:50%; background:var(--mist-400); flex-shrink:0; }
+  .status-badge.online .status-dot{ background:var(--leaf-500); box-shadow:0 0 8px var(--leaf-500); animation:blip 1.6s ease-in-out infinite; }
+  .status-badge.online{ border-color:var(--leaf-500); color:var(--leaf-300); }
+  @keyframes blip{ 0%,100%{ opacity:1; } 50%{ opacity:0.35; } }
+
+  /* copy buttons */
+  .copy-btn{
+    background:none; border:1px solid var(--ink-700); color:var(--mist-400);
+    font-family:var(--mono); font-size:9px; letter-spacing:0.1em; text-transform:uppercase;
+    padding:4px 9px; border-radius:2px; cursor:pointer; flex-shrink:0;
+    transition:color .2s ease, border-color .2s ease;
+  }
+  .copy-btn:hover{ color:var(--leaf-300); border-color:var(--leaf-500); }
+  .copy-btn.copied{ color:var(--leaf-300); border-color:var(--leaf-500); }
+
+  .footer-meta{ margin-top:10px; font-size:9px; letter-spacing:0.15em; color:var(--ink-700); }
 
   footer{ text-align:center; padding:50px 0 70px; font-family:var(--mono); font-size:11px; letter-spacing:0.25em; text-transform:uppercase; color:var(--mist-400); }
 
@@ -180,10 +287,16 @@
     .id-grid, .cols, .contact-grid{ grid-template-columns:1fr; }
     section{ padding:80px 0; }
     .seal{ right:20px; width:64px; height:64px; font-size:22px; }
+    .timeline{ padding-left:26px; }
+    .tl-item::before{ left:-26px; }
+    .contact-list li{ flex-direction:column; align-items:flex-start; gap:8px; }
+    .contact-list li span:last-child{ justify-content:flex-start; text-align:left; }
   }
 
   @media (prefers-reduced-motion: reduce){
-    .mist, .scroll-cue .line{ animation:none; }
+    .mist, .scroll-cue .line, .leaf, .ring, .leaf-shape{ animation:none; }
+    .leaf-shape{ stroke-dashoffset:0; fill-opacity:0.85; }
+    .ring{ stroke-dashoffset:0; }
     section{ transition:none; opacity:1; transform:none; }
     html{ scroll-behavior:auto; }
   }
@@ -191,13 +304,26 @@
 </head>
 <body>
 
+<div class="progress" id="progress"></div>
+
+<nav class="sidenav" id="sidenav">
+  <a href="#steckbrief" data-label="Akte"></a>
+  <a href="#wer-bin-ich" data-label="Vorwort"></a>
+  <a href="#erfahrung" data-label="Laufbahn"></a>
+  <a href="#staerken-schwaechen" data-label="Profil"></a>
+  <a href="#rp-story" data-label="Werdegang"></a>
+  <a href="#warum-jonin" data-label="Begründung"></a>
+  <a href="#kontakt" data-label="Kontakt"></a>
+</nav>
+
 <div class="mist"></div>
 
 <header class="hero">
+  <div class="leaves" id="leaves"></div>
   <div class="hero-kanji">忍</div>
   <svg class="emblem" viewBox="0 0 100 100" fill="none">
-    <circle cx="50" cy="50" r="46" stroke="#5c8a5f" stroke-width="2" opacity="0.6"/>
-    <path d="M50 14 C 66 14 76 26 76 42 C 76 54 66 60 56 58 C 62 66 60 78 50 84 C 40 78 38 66 44 58 C 34 60 24 54 24 42 C 24 26 34 14 50 14 Z" fill="#5c8a5f" opacity="0.85"/>
+    <circle class="ring" cx="50" cy="50" r="46" stroke="#5c8a5f" stroke-width="2" opacity="0.6"/>
+    <path class="leaf-shape" d="M50 14 C 66 14 76 26 76 42 C 76 54 66 60 56 58 C 62 66 60 78 50 84 C 40 78 38 66 44 58 C 34 60 24 54 24 42 C 24 26 34 14 50 14 Z" fill="#5c8a5f"/>
   </svg>
   <div class="eyebrow">木ノ葉隠れの里 · Konohagakure Shinobi-Akte</div>
   <h1>Akito</h1>
@@ -220,12 +346,14 @@
         <div class="id-field"><span class="k">Geschlecht</span><span class="v">Männlich</span></div>
         <div class="id-field"><span class="k">Fähigkeiten</span><span class="v">Suiton · Doton · Kekkei Genkai Futon</span></div>
       </div>
-      <div class="id-block">
-        <span class="k">Aussehen</span>
+      <div class="id-tabs">
+        <button class="id-tab active" data-tab="aussehen">Aussehen</button>
+        <button class="id-tab" data-tab="charakter">Charakter</button>
+      </div>
+      <div class="id-panel active" data-panel="aussehen">
         <p>Akito hat ein unauffälliges, gepflegtes Erscheinungsbild. Er trägt bei Einsätzen die typische Jonin-Ausrüstung Konohas, im Alltag normale, unauffällige Kleidung. Seine Präsenz wirkt ruhig und funktional, ohne sich in den Vordergrund zu drängen.</p>
       </div>
-      <div class="id-block">
-        <span class="k">Charakter</span>
+      <div class="id-panel" data-panel="charakter">
         <p>Akito ist ruhig, zurückhaltend und beobachtend. Er spricht wenig und nur, wenn es nötig ist. Entscheidungen trifft er überlegt und ohne unnötige Emotionen im Einsatz. Er sucht weder Anerkennung noch Konflikte und konzentriert sich konsequent auf seine Aufgaben.</p>
       </div>
     </div>
@@ -266,11 +394,28 @@
   <section id="rp-story">
     <div class="tag">05 · Werdegang</div>
     <h2>RP Story</h2>
-    <p>Akito wuchs in Konoha auf und führte dort ein ganz normales Leben ohne besondere Auffälligkeiten. In der Akademie gehörte er weder zu den Besten noch zu den Schwächsten, sondern bewegte sich im soliden Mittelfeld und erledigte seine Aufgaben zuverlässig. Er war eher ruhig, sagte nicht viel und beobachtete seine Umgebung mehr, als dass er im Mittelpunkt stand. Freunde hatte er ein paar, aber nie eine große Gruppe um sich herum, und auch Konflikte oder Drama blieben in seinem Alltag weitgehend aus. Seine Lehrer beschrieben ihn als diszipliniert, unauffällig und zuverlässig.</p>
-    <p>Schon während seiner Zeit an der Akademie zeigte sich, dass Akito auch in stressigen Situationen einen kühlen Kopf bewahren konnte. Während andere unter Druck nervös wurden, blieb er konzentriert und arbeitete ruhig weiter. Er trainierte regelmäßig, jedoch ohne den Ehrgeiz, ständig im Mittelpunkt zu stehen oder sich beweisen zu müssen. Stattdessen entwickelte er seine Fähigkeiten Schritt für Schritt und legte großen Wert auf Disziplin und Ausdauer.</p>
-    <p>Nach seinem Abschluss wurde Akito ein gewöhnlicher Shinobi von Konoha. Gemeinsam mit seinem Team übernahm er D- und C-Rang-Missionen und sammelte mit der Zeit immer mehr Erfahrung. Die meisten Einsätze verliefen ohne größere Zwischenfälle. Wenn Probleme auftraten, handelte er ruhig und überlegt, anstatt sich von seinen Emotionen leiten zu lassen. Seine Kameraden schätzten ihn besonders für seine Zuverlässigkeit und dafür, dass er in schwierigen Situationen einen klaren Kopf bewahrte.</p>
-    <p>Mit den Jahren entwickelte sich Akito stetig weiter. Er verbesserte seine Fähigkeiten durch regelmäßiges Training und die Erfahrungen aus seinen Missionen. Auch wenn er nie zu den bekanntesten Shinobi des Dorfes gehörte, war er jemand, auf den sich andere verlassen konnten. Er erledigte seine Aufgaben gewissenhaft und stellte den Erfolg seines Teams stets über seinen eigenen Ruhm.</p>
-    <p>Auch außerhalb seiner Einsätze führte Akito ein ruhiges und bescheidenes Leben. Er hielt sich aus unnötigen Konflikten heraus, suchte weder Aufmerksamkeit noch Anerkennung und sprach nur selten über sich selbst. Mit jeder Mission gewann er an Erfahrung und Selbstvertrauen, blieb jedoch seiner ruhigen, disziplinierten und bodenständigen Art treu. Für andere war er oft schwer einzuschätzen, doch für sich selbst war er einfach ein Shinobi aus Konoha, der seine Pflicht erfüllt und sein Dorf nach besten Kräften unterstützt.</p>
+    <div class="timeline">
+      <div class="tl-item">
+        <span class="tl-stage">Akademie</span>
+        <p>Akito wuchs in Konoha auf und führte dort ein ganz normales Leben ohne besondere Auffälligkeiten. In der Akademie gehörte er weder zu den Besten noch zu den Schwächsten, sondern bewegte sich im soliden Mittelfeld und erledigte seine Aufgaben zuverlässig. Er war eher ruhig, sagte nicht viel und beobachtete seine Umgebung mehr, als dass er im Mittelpunkt stand. Freunde hatte er ein paar, aber nie eine große Gruppe um sich herum, und auch Konflikte oder Drama blieben in seinem Alltag weitgehend aus. Seine Lehrer beschrieben ihn als diszipliniert, unauffällig und zuverlässig.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-stage">Ausbildung</span>
+        <p>Schon während seiner Zeit an der Akademie zeigte sich, dass Akito auch in stressigen Situationen einen kühlen Kopf bewahren konnte. Während andere unter Druck nervös wurden, blieb er konzentriert und arbeitete ruhig weiter. Er trainierte regelmäßig, jedoch ohne den Ehrgeiz, ständig im Mittelpunkt zu stehen oder sich beweisen zu müssen. Stattdessen entwickelte er seine Fähigkeiten Schritt für Schritt und legte großen Wert auf Disziplin und Ausdauer.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-stage">D- &amp; C-Rang-Missionen</span>
+        <p>Nach seinem Abschluss wurde Akito ein gewöhnlicher Shinobi von Konoha. Gemeinsam mit seinem Team übernahm er D- und C-Rang-Missionen und sammelte mit der Zeit immer mehr Erfahrung. Die meisten Einsätze verliefen ohne größere Zwischenfälle. Wenn Probleme auftraten, handelte er ruhig und überlegt, anstatt sich von seinen Emotionen leiten zu lassen. Seine Kameraden schätzten ihn besonders für seine Zuverlässigkeit und dafür, dass er in schwierigen Situationen einen klaren Kopf bewahrte.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-stage">Entwicklung</span>
+        <p>Mit den Jahren entwickelte sich Akito stetig weiter. Er verbesserte seine Fähigkeiten durch regelmäßiges Training und die Erfahrungen aus seinen Missionen. Auch wenn er nie zu den bekanntesten Shinobi des Dorfes gehörte, war er jemand, auf den sich andere verlassen konnten. Er erledigte seine Aufgaben gewissenhaft und stellte den Erfolg seines Teams stets über seinen eigenen Ruhm.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-stage">Heute</span>
+        <p>Auch außerhalb seiner Einsätze führte Akito ein ruhiges und bescheidenes Leben. Er hielt sich aus unnötigen Konflikten heraus, suchte weder Aufmerksamkeit noch Anerkennung und sprach nur selten über sich selbst. Mit jeder Mission gewann er an Erfahrung und Selbstvertrauen, blieb jedoch seiner ruhigen, disziplinierten und bodenständigen Art treu. Für andere war er oft schwer einzuschätzen, doch für sich selbst war er einfach ein Shinobi aus Konoha, der seine Pflicht erfüllt und sein Dorf nach besten Kräften unterstützt.</p>
+      </div>
+    </div>
   </section>
 
   <section id="warum-jonin">
@@ -278,7 +423,10 @@
     <h2>Warum Jonin</h2>
     <p>Ich möchte mich auf den Jonin-Posten bewerben, weil ich meine langjährige Roleplay-Erfahrung gezielt in eine verantwortungsvolle Position einbringen möchte. Über die Jahre habe ich ein gutes Gespür für unterschiedliche Situationen, Charaktere und Konflikte entwickelt und gelernt, dass gutes Roleplay nicht nur darin besteht, eine Rolle zu spielen, sondern sie glaubwürdig darzustellen und aktiv zur Qualität des gesamten Servers beizutragen.</p>
     <p>Der Rang eines Jonin bringt Verantwortung mit sich. Neben der erfolgreichen Erfüllung von Missionen gehört es auch dazu, als Vorbild für jüngere Shinobi zu dienen, Entscheidungen mit Bedacht zu treffen und in schwierigen Situationen einen kühlen Kopf zu bewahren. Genau diese Aufgaben reizen mich und entsprechen der Art, wie ich Roleplay spiele.</p>
-    <p>Ein ruhiges, faires und konsequentes Auftreten ist für mich selbstverständlich. Ich lege großen Wert auf einen respektvollen Umgang mit anderen Spielern und darauf, dass jeder die Möglichkeit hat, sein Roleplay sinnvoll auszuspielen. Gleichzeitig ist es mir wichtig, dass das RP strukturiert, spannend und für alle Beteiligten angenehm bleibt.</p>
+    <div class="pullquote">
+      <p>Ein ruhiges, faires und konsequentes Auftreten ist für mich selbstverständlich.</p>
+    </div>
+    <p>Ich lege großen Wert auf einen respektvollen Umgang mit anderen Spielern und darauf, dass jeder die Möglichkeit hat, sein Roleplay sinnvoll auszuspielen. Gleichzeitig ist es mir wichtig, dass das RP strukturiert, spannend und für alle Beteiligten angenehm bleibt.</p>
     <p>Durch meine bisherigen Erfahrungen weiß ich, wie man Entscheidungen trifft, Konflikte sinnvoll ausspielt und Situationen so gestaltet, dass sie das Roleplay bereichern, anstatt unnötig zu eskalieren. Diese Eigenschaften möchte ich als Jonin nutzen, um sowohl mein Team als auch das Dorf bestmöglich zu unterstützen und zu einem hochwertigen, immersiven sowie langfristig funktionierenden Roleplay beizutragen.</p>
     <p>Da der Server noch nicht eröffnet wurde, konnte ich dort bisher keine Spielzeit sammeln. Dennoch freue ich mich darauf, von Beginn an aktiv am Servergeschehen mitzuwirken und meinen Beitrag zu einer starken und angenehmen RP-Community zu leisten.</p>
   </section>
@@ -286,11 +434,12 @@
   <section id="kontakt">
     <div class="tag">07 · Erreichbarkeit</div>
     <h2>Kontakt &amp; Onlinezeiten</h2>
+    <div class="status-badge" id="statusBadge"><span class="status-dot"></span><span id="statusText">Status wird geprüft …</span></div>
     <div class="contact-grid">
       <ul class="contact-list">
-        <li><span>Discord</span><span>juli_buli1206</span></li>
+        <li><span>Discord</span><span>juli_buli1206 <button class="copy-btn" data-copy="juli_buli1206">Kopieren</button></span></li>
         <li><span>Steam</span><span><a href="https://steamcommunity.com/profiles/76561198262469997/" target="_blank" rel="noopener">Profil öffnen</a></span></li>
-        <li><span>SteamID</span><span>76561198262469997</span></li>
+        <li><span>SteamID</span><span>76561198262469997 <button class="copy-btn" data-copy="76561198262469997">Kopieren</button></span></li>
       </ul>
       <div class="times">
         <div class="row"><span>Mo · Mi</span><span>17:40 – 22:30 Uhr</span></div>
@@ -303,7 +452,10 @@
 
 </div>
 
-<footer>Bewerbung · Akito · Konohagakure</footer>
+<footer>
+  Bewerbung · Akito · Konohagakure
+  <div class="footer-meta" id="footerMeta"></div>
+</footer>
 
 <script>
   const sections = document.querySelectorAll('section');
@@ -311,6 +463,107 @@
     entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
   }, { threshold: 0.12 });
   sections.forEach(s => io.observe(s));
+
+  // scroll progress bar
+  const progress = document.getElementById('progress');
+  function updateProgress(){
+    const h = document.documentElement;
+    const scrolled = h.scrollTop / (h.scrollHeight - h.clientHeight) * 100;
+    progress.style.width = (isFinite(scrolled) ? scrolled : 0) + '%';
+  }
+  window.addEventListener('scroll', updateProgress, { passive:true });
+  updateProgress();
+
+  // sidenav active state
+  const navLinks = document.querySelectorAll('.sidenav a');
+  const navMap = {};
+  navLinks.forEach(a => navMap[a.getAttribute('href').slice(1)] = a);
+  const navObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      const link = navMap[e.target.id];
+      if (!link) return;
+      if (e.isIntersecting) {
+        navLinks.forEach(a => a.classList.remove('active'));
+        link.classList.add('active');
+      }
+    });
+  }, { threshold: 0.5 });
+  sections.forEach(s => navObserver.observe(s));
+
+  // falling leaves (skip if reduced motion is requested)
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!prefersReducedMotion) {
+    const leavesContainer = document.getElementById('leaves');
+    const LEAF_COUNT = 14;
+    for (let i = 0; i < LEAF_COUNT; i++) {
+      const leaf = document.createElement('div');
+      leaf.className = 'leaf';
+      const left = Math.random() * 100;
+      const duration = 9 + Math.random() * 8;
+      const delay = Math.random() * -16;
+      const drift = (Math.random() * 80 - 40) + 'px';
+      leaf.style.left = left + '%';
+      leaf.style.animationDuration = duration + 's';
+      leaf.style.animationDelay = delay + 's';
+      leaf.style.setProperty('--drift', drift);
+      leavesContainer.appendChild(leaf);
+    }
+  }
+
+  // id card tabs
+  const tabs = document.querySelectorAll('.id-tab');
+  const panels = document.querySelectorAll('.id-panel');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.querySelector('.id-panel[data-panel="' + tab.dataset.tab + '"]').classList.add('active');
+    });
+  });
+
+  // live status badge based on the stated weekly schedule (Europe/Berlin time)
+  function updateStatus(){
+    const badge = document.getElementById('statusBadge');
+    const text = document.getElementById('statusText');
+    const parts = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Europe/Berlin', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false
+    }).formatToParts(new Date());
+    const map = {};
+    parts.forEach(p => map[p.type] = p.value);
+    const minutes = parseInt(map.hour, 10) * 60 + parseInt(map.minute, 10);
+    const day = map.weekday; // Mon, Tue, Wed, Thu, Fri, Sat, Sun
+
+    let range;
+    if (day === 'Mon' || day === 'Wed') range = [17*60+40, 22*60+30];
+    else if (day === 'Tue' || day === 'Thu' || day === 'Fri') range = [19*60+30, 23*60];
+    else range = [10*60, 22*60];
+
+    const isOnline = minutes >= range[0] && minutes <= range[1];
+    badge.classList.toggle('online', isOnline);
+    text.textContent = isOnline ? 'Nach Zeitplan aktuell online' : 'Nach Zeitplan aktuell offline';
+  }
+  updateStatus();
+  setInterval(updateStatus, 60000);
+
+  // copy-to-clipboard buttons
+  document.querySelectorAll('.copy-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const value = btn.dataset.copy;
+      navigator.clipboard.writeText(value).then(() => {
+        const original = btn.textContent;
+        btn.textContent = 'Kopiert!';
+        btn.classList.add('copied');
+        setTimeout(() => { btn.textContent = original; btn.classList.remove('copied'); }, 1600);
+      });
+    });
+  });
+
+  // footer meta
+  const footerMeta = document.getElementById('footerMeta');
+  if (footerMeta) {
+    footerMeta.textContent = 'Akte zuletzt bearbeitet: ' + new Date(document.lastModified).toLocaleDateString('de-DE');
+  }
 </script>
 
 </body>
