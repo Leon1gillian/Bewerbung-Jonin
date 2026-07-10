@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akito — Bewerbung Jonin, Konohagakure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink-950:#0b0f0d;
+    --ink-900:#121815;
+    --ink-800:#1c2420;
+    --ink-700:#28332d;
+    --leaf-500:#5c8a5f;
+    --leaf-300:#8fb593;
+    --ember-600:#9c2d3a;
+    --ember-400:#c24f57;
+    --parchment-100:#ece6d2;
+    --parchment-300:#c9c2a9;
+    --mist-400:#7c8a82;
+    --display: 'Shippori Mincho', serif;
+    --body: 'Zen Kaku Gothic New', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    background:var(--ink-950);
+    color:var(--parchment-100);
+    font-family:var(--body);
+    line-height:1.7;
+    overflow-x:hidden;
+  }
+
+  ::selection{ background:var(--ember-600); color:var(--parchment-100); }
+
+  a{ color:var(--leaf-300); }
+
+  /* ambient mist */
+  .mist{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background:
+      radial-gradient(ellipse 60% 40% at 20% 10%, rgba(92,138,95,0.10), transparent 60%),
+      radial-gradient(ellipse 50% 35% at 85% 30%, rgba(156,45,58,0.08), transparent 60%),
+      radial-gradient(ellipse 70% 50% at 50% 90%, rgba(92,138,95,0.06), transparent 60%);
+    animation: drift 22s ease-in-out infinite alternate;
+  }
+  @keyframes drift{
+    0%{ transform:translateY(0) scale(1); }
+    100%{ transform:translateY(-18px) scale(1.03); }
+  }
+
+  .wrap{ position:relative; z-index:1; max-width:920px; margin:0 auto; padding:0 24px; }
+
+  /* HERO */
+  .hero{
+    min-height:92vh;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center;
+    position:relative;
+    border-bottom:1px solid var(--ink-800);
+  }
+  .hero-kanji{
+    position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+    font-family:var(--display); font-size:min(60vw,560px); color:var(--parchment-100);
+    opacity:0.035; user-select:none; pointer-events:none; line-height:1;
+  }
+  .emblem{ width:74px; height:74px; margin-bottom:28px; opacity:0.92; }
+  .eyebrow{
+    font-family:var(--mono); letter-spacing:0.35em; text-transform:uppercase;
+    font-size:11px; color:var(--leaf-300); margin-bottom:18px;
+  }
+  .hero h1{
+    font-family:var(--display); font-weight:800;
+    font-size:clamp(3.2rem, 9vw, 6.5rem);
+    margin:0; letter-spacing:0.02em;
+    color:var(--parchment-100);
+  }
+  .hero .rank{
+    font-family:var(--display); font-weight:500; font-style:normal;
+    font-size:clamp(1.1rem,2.6vw,1.5rem);
+    color:var(--parchment-300); margin-top:14px;
+  }
+  .hero .rank em{ color:var(--ember-400); font-style:normal; }
+  .scroll-cue{
+    margin-top:56px; font-family:var(--mono); font-size:11px; color:var(--mist-400);
+    letter-spacing:0.2em; display:flex; flex-direction:column; align-items:center; gap:8px;
+  }
+  .scroll-cue .line{ width:1px; height:34px; background:linear-gradient(var(--leaf-500), transparent); animation:pulse 1.8s ease-in-out infinite; }
+  @keyframes pulse{ 0%,100%{opacity:0.3;} 50%{opacity:1;} }
+
+  /* SECTION SCAFFOLD */
+  section{ padding:110px 0; border-bottom:1px solid var(--ink-800); opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease; }
+  section.in{ opacity:1; transform:none; }
+  section:last-of-type{ border-bottom:none; }
+
+  .tag{
+    font-family:var(--mono); font-size:11px; letter-spacing:0.3em; text-transform:uppercase;
+    color:var(--leaf-300); display:flex; align-items:center; gap:12px; margin-bottom:20px;
+  }
+  .tag::before{ content:''; width:22px; height:1px; background:var(--leaf-500); }
+  h2{
+    font-family:var(--display); font-weight:700; font-size:clamp(1.8rem,4vw,2.6rem);
+    margin:0 0 40px 0; color:var(--parchment-100);
+  }
+  p{ color:var(--parchment-300); font-size:1.02rem; max-width:66ch; }
+
+  /* ID CARD — signature element */
+  .idcard{
+    position:relative;
+    background:linear-gradient(160deg, var(--ink-900), var(--ink-800));
+    border:1px solid var(--ink-700);
+    border-radius:2px;
+    padding:44px 40px;
+    box-shadow:0 30px 60px -25px rgba(0,0,0,0.7);
+  }
+  .idcard::before{
+    content:'';
+    position:absolute; inset:10px;
+    border:1px solid rgba(236,230,210,0.08);
+    pointer-events:none;
+  }
+  .seal{
+    position:absolute; top:-22px; right:36px;
+    width:76px; height:76px; border-radius:50%;
+    background:var(--ember-600);
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--display); font-weight:800; color:var(--parchment-100);
+    font-size:26px; letter-spacing:0.05em;
+    box-shadow:0 10px 24px -8px rgba(156,45,58,0.6), 0 0 0 4px var(--ink-950);
+    transform:rotate(8deg);
+  }
+  .id-grid{ display:grid; grid-template-columns:1fr 1fr; gap:22px 32px; margin-top:8px; }
+  .id-field{ border-bottom:1px dashed var(--ink-700); padding-bottom:12px; }
+  .id-field .k{ font-family:var(--mono); font-size:10.5px; letter-spacing:0.2em; text-transform:uppercase; color:var(--mist-400); display:block; margin-bottom:6px; }
+  .id-field .v{ font-family:var(--body); font-weight:500; font-size:1.05rem; color:var(--parchment-100); }
+  .id-block{ margin-top:30px; }
+  .id-block .k{ font-family:var(--mono); font-size:10.5px; letter-spacing:0.2em; text-transform:uppercase; color:var(--mist-400); display:block; margin-bottom:10px; }
+  .id-block p{ margin:0; max-width:none; color:var(--parchment-300); }
+
+  /* two column */
+  .cols{ display:grid; grid-template-columns:1fr 1fr; gap:36px; }
+  .card{
+    background:var(--ink-900); border:1px solid var(--ink-800); border-radius:2px; padding:28px 26px;
+  }
+  .card h3{ font-family:var(--display); font-size:1.15rem; margin:0 0 14px 0; color:var(--leaf-300); }
+  .card.ember h3{ color:var(--ember-400); }
+  .card p{ margin:0; font-size:0.98rem; }
+
+  .stat-row{ display:flex; gap:14px; flex-wrap:wrap; margin-top:24px; }
+  .stat{ background:var(--ink-900); border:1px solid var(--ink-800); padding:16px 20px; border-radius:2px; min-width:140px; }
+  .stat .n{ font-family:var(--mono); font-size:1.6rem; color:var(--leaf-300); display:block; }
+  .stat .l{ font-family:var(--mono); font-size:10px; letter-spacing:0.15em; text-transform:uppercase; color:var(--mist-400); }
+  .server-list{ font-family:var(--mono); font-size:0.9rem; color:var(--parchment-300); margin-top:18px; letter-spacing:0.02em; }
+
+  /* placeholder blocks */
+  .placeholder{
+    border:1px dashed var(--ember-600); border-radius:2px; padding:26px 24px;
+    background:rgba(156,45,58,0.05); color:var(--parchment-300); font-size:0.95rem;
+  }
+  .placeholder .tag2{ font-family:var(--mono); font-size:10.5px; letter-spacing:0.2em; text-transform:uppercase; color:var(--ember-400); display:block; margin-bottom:10px; }
+
+  /* contact */
+  .contact-grid{ display:grid; grid-template-columns:1fr 1fr; gap:32px; }
+  .contact-list{ list-style:none; margin:0; padding:0; }
+  .contact-list li{ display:flex; justify-content:space-between; gap:16px; padding:14px 0; border-bottom:1px solid var(--ink-800); font-family:var(--mono); font-size:0.92rem; }
+  .contact-list li span:first-child{ color:var(--mist-400); letter-spacing:0.1em; text-transform:uppercase; font-size:10.5px; }
+  .contact-list li span:last-child{ color:var(--parchment-100); text-align:right; word-break:break-all; }
+  .times{ font-family:var(--mono); font-size:0.9rem; color:var(--parchment-300); }
+  .times .row{ display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--ink-800); }
+  .times .row span:first-child{ color:var(--mist-400); }
+
+  footer{ text-align:center; padding:50px 0 70px; font-family:var(--mono); font-size:11px; letter-spacing:0.25em; text-transform:uppercase; color:var(--mist-400); }
+
+  @media (max-width:680px){
+    .id-grid, .cols, .contact-grid{ grid-template-columns:1fr; }
+    section{ padding:80px 0; }
+    .seal{ right:20px; width:64px; height:64px; font-size:22px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .mist, .scroll-cue .line{ animation:none; }
+    section{ transition:none; opacity:1; transform:none; }
+    html{ scroll-behavior:auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="mist"></div>
+
+<header class="hero">
+  <div class="hero-kanji">忍</div>
+  <svg class="emblem" viewBox="0 0 100 100" fill="none">
+    <circle cx="50" cy="50" r="46" stroke="#5c8a5f" stroke-width="2" opacity="0.6"/>
+    <path d="M50 14 C 66 14 76 26 76 42 C 76 54 66 60 56 58 C 62 66 60 78 50 84 C 40 78 38 66 44 58 C 34 60 24 54 24 42 C 24 26 34 14 50 14 Z" fill="#5c8a5f" opacity="0.85"/>
+  </svg>
+  <div class="eyebrow">木ノ葉隠れの里 · Konohagakure Shinobi-Akte</div>
+  <h1>Akito</h1>
+  <div class="rank">Bewerbung für den Rang <em>Jonin</em></div>
+  <div class="scroll-cue"><span class="line"></span>ROLLE</div>
+</header>
+
+<div class="wrap">
+
+  <section id="steckbrief">
+    <div class="tag">01 · Akte</div>
+    <h2>Steckbrief</h2>
+    <div class="idcard">
+      <div class="seal">忍</div>
+      <div class="id-grid">
+        <div class="id-field"><span class="k">Name</span><span class="v">Akito</span></div>
+        <div class="id-field"><span class="k">Alter</span><span class="v">22</span></div>
+        <div class="id-field"><span class="k">Dorf</span><span class="v">Konohagakure</span></div>
+        <div class="id-field"><span class="k">Rang</span><span class="v">Jonin</span></div>
+        <div class="id-field"><span class="k">Geschlecht</span><span class="v">Männlich</span></div>
+        <div class="id-field"><span class="k">Fähigkeiten</span><span class="v">Suiton · Doton · Kekkei Genkai Futon</span></div>
+      </div>
+      <div class="id-block">
+        <span class="k">Aussehen</span>
+        <p>Akito hat ein unauffälliges, gepflegtes Erscheinungsbild. Er trägt bei Einsätzen die typische Jonin-Ausrüstung Konohas, im Alltag normale, unauffällige Kleidung. Seine Präsenz wirkt ruhig und funktional, ohne sich in den Vordergrund zu drängen.</p>
+      </div>
+      <div class="id-block">
+        <span class="k">Charakter</span>
+        <p>Akito ist ruhig, zurückhaltend und beobachtend. Er spricht wenig und nur, wenn es nötig ist. Entscheidungen trifft er überlegt und ohne unnötige Emotionen im Einsatz. Er sucht weder Anerkennung noch Konflikte und konzentriert sich konsequent auf seine Aufgaben.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="wer-bin-ich">
+    <div class="tag">02 · Vorwort</div>
+    <h2>Wer bin ich</h2>
+    <p>Mein Name ist Julian, ich bin 17 Jahre alt und komme aus dem Odenwald in Hessen. In meiner Freizeit verbringe ich viel Zeit mit Zocken, vor allem mit Garry's Mod, da mich dort besonders das Roleplay und das Zusammenspiel mit anderen Spielern interessiert. Außerdem spiele ich gerne Basketball, was für mich ein guter Ausgleich zum Alltag ist und mir dabei hilft, aktiv zu bleiben.</p>
+  </section>
+
+  <section id="erfahrung">
+    <div class="tag">03 · Laufbahn</div>
+    <h2>RP-Erfahrung</h2>
+    <p>Ich spiele Garry's Mod bereits seit vielen Jahren und habe insgesamt rund 3500 Spielstunden gesammelt. Dabei war ich auf zahlreichen verschiedenen Servern aktiv, wodurch ich viele unterschiedliche Spielsysteme, Communitys und Belohnungssysteme kennenlernen und vergleichen konnte.</p>
+    <div class="stat-row">
+      <div class="stat"><span class="n">~3500h</span><span class="l">Spielzeit</span></div>
+      <div class="stat"><span class="n">6</span><span class="l">Server aktiv</span></div>
+    </div>
+    <div class="server-list">NK · TFG · DOF · WOF · MG JvS · MG SCP-RP</div>
+  </section>
+
+  <section id="staerken-schwaechen">
+    <div class="tag">04 · Profil</div>
+    <h2>Stärken &amp; Schwächen</h2>
+    <div class="cols">
+      <div class="card">
+        <h3>Stärken</h3>
+        <p>Hohe Konzentration in Stresssituationen, kontrollierter Kampfstil, Verlässlichkeit im Team, gutes Situationsverständnis.</p>
+      </div>
+      <div class="card ember">
+        <h3>Schwächen</h3>
+        <p>Risikofreudiger Kämpfer — geht im Gefecht mit voller Kraft in den Kampf, statt Risiken abzuwägen.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="rp-story">
+    <div class="tag">05 · Werdegang</div>
+    <h2>RP Story</h2>
+    <p>Akito wuchs in Konoha auf und führte dort ein ganz normales Leben ohne besondere Auffälligkeiten. In der Akademie gehörte er weder zu den Besten noch zu den Schwächsten, sondern bewegte sich im soliden Mittelfeld und erledigte seine Aufgaben zuverlässig. Er war eher ruhig, sagte nicht viel und beobachtete seine Umgebung mehr, als dass er im Mittelpunkt stand. Freunde hatte er ein paar, aber nie eine große Gruppe um sich herum, und auch Konflikte oder Drama blieben in seinem Alltag weitgehend aus. Seine Lehrer beschrieben ihn als diszipliniert, unauffällig und zuverlässig.</p>
+    <p>Schon während seiner Zeit an der Akademie zeigte sich, dass Akito auch in stressigen Situationen einen kühlen Kopf bewahren konnte. Während andere unter Druck nervös wurden, blieb er konzentriert und arbeitete ruhig weiter. Er trainierte regelmäßig, jedoch ohne den Ehrgeiz, ständig im Mittelpunkt zu stehen oder sich beweisen zu müssen. Stattdessen entwickelte er seine Fähigkeiten Schritt für Schritt und legte großen Wert auf Disziplin und Ausdauer.</p>
+    <p>Nach seinem Abschluss wurde Akito ein gewöhnlicher Shinobi von Konoha. Gemeinsam mit seinem Team übernahm er D- und C-Rang-Missionen und sammelte mit der Zeit immer mehr Erfahrung. Die meisten Einsätze verliefen ohne größere Zwischenfälle. Wenn Probleme auftraten, handelte er ruhig und überlegt, anstatt sich von seinen Emotionen leiten zu lassen. Seine Kameraden schätzten ihn besonders für seine Zuverlässigkeit und dafür, dass er in schwierigen Situationen einen klaren Kopf bewahrte.</p>
+    <p>Mit den Jahren entwickelte sich Akito stetig weiter. Er verbesserte seine Fähigkeiten durch regelmäßiges Training und die Erfahrungen aus seinen Missionen. Auch wenn er nie zu den bekanntesten Shinobi des Dorfes gehörte, war er jemand, auf den sich andere verlassen konnten. Er erledigte seine Aufgaben gewissenhaft und stellte den Erfolg seines Teams stets über seinen eigenen Ruhm.</p>
+    <p>Auch außerhalb seiner Einsätze führte Akito ein ruhiges und bescheidenes Leben. Er hielt sich aus unnötigen Konflikten heraus, suchte weder Aufmerksamkeit noch Anerkennung und sprach nur selten über sich selbst. Mit jeder Mission gewann er an Erfahrung und Selbstvertrauen, blieb jedoch seiner ruhigen, disziplinierten und bodenständigen Art treu. Für andere war er oft schwer einzuschätzen, doch für sich selbst war er einfach ein Shinobi aus Konoha, der seine Pflicht erfüllt und sein Dorf nach besten Kräften unterstützt.</p>
+  </section>
+
+  <section id="warum-jonin">
+    <div class="tag">06 · Begründung</div>
+    <h2>Warum Jonin</h2>
+    <p>Ich möchte mich auf den Jonin-Posten bewerben, weil ich meine langjährige Roleplay-Erfahrung gezielt in eine verantwortungsvolle Position einbringen möchte. Über die Jahre habe ich ein gutes Gespür für unterschiedliche Situationen, Charaktere und Konflikte entwickelt und gelernt, dass gutes Roleplay nicht nur darin besteht, eine Rolle zu spielen, sondern sie glaubwürdig darzustellen und aktiv zur Qualität des gesamten Servers beizutragen.</p>
+    <p>Der Rang eines Jonin bringt Verantwortung mit sich. Neben der erfolgreichen Erfüllung von Missionen gehört es auch dazu, als Vorbild für jüngere Shinobi zu dienen, Entscheidungen mit Bedacht zu treffen und in schwierigen Situationen einen kühlen Kopf zu bewahren. Genau diese Aufgaben reizen mich und entsprechen der Art, wie ich Roleplay spiele.</p>
+    <p>Ein ruhiges, faires und konsequentes Auftreten ist für mich selbstverständlich. Ich lege großen Wert auf einen respektvollen Umgang mit anderen Spielern und darauf, dass jeder die Möglichkeit hat, sein Roleplay sinnvoll auszuspielen. Gleichzeitig ist es mir wichtig, dass das RP strukturiert, spannend und für alle Beteiligten angenehm bleibt.</p>
+    <p>Durch meine bisherigen Erfahrungen weiß ich, wie man Entscheidungen trifft, Konflikte sinnvoll ausspielt und Situationen so gestaltet, dass sie das Roleplay bereichern, anstatt unnötig zu eskalieren. Diese Eigenschaften möchte ich als Jonin nutzen, um sowohl mein Team als auch das Dorf bestmöglich zu unterstützen und zu einem hochwertigen, immersiven sowie langfristig funktionierenden Roleplay beizutragen.</p>
+    <p>Da der Server noch nicht eröffnet wurde, konnte ich dort bisher keine Spielzeit sammeln. Dennoch freue ich mich darauf, von Beginn an aktiv am Servergeschehen mitzuwirken und meinen Beitrag zu einer starken und angenehmen RP-Community zu leisten.</p>
+  </section>
+
+  <section id="kontakt">
+    <div class="tag">07 · Erreichbarkeit</div>
+    <h2>Kontakt &amp; Onlinezeiten</h2>
+    <div class="contact-grid">
+      <ul class="contact-list">
+        <li><span>Discord</span><span>juli_buli1206</span></li>
+        <li><span>Steam</span><span><a href="https://steamcommunity.com/profiles/76561198262469997/" target="_blank" rel="noopener">Profil öffnen</a></span></li>
+        <li><span>SteamID</span><span>76561198262469997</span></li>
+      </ul>
+      <div class="times">
+        <div class="row"><span>Mo · Mi</span><span>17:40 – 22:30 Uhr</span></div>
+        <div class="row"><span>Di · Do · Fr</span><span>19:30 – 23:00 Uhr</span></div>
+        <div class="row"><span>Sa · So</span><span>10:00 – 22:00 Uhr</span></div>
+        <p style="margin-top:14px; font-family:var(--body); font-size:0.9rem;">Bei Abwesenheit melde ich mich entsprechend ab.</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>Bewerbung · Akito · Konohagakure</footer>
+
+<script>
+  const sections = document.querySelectorAll('section');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.12 });
+  sections.forEach(s => io.observe(s));
+</script>
+
+</body>
+</html>
